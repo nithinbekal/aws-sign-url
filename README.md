@@ -1,6 +1,7 @@
 # AwsSignUrl
 
-Sign Amazon REST API request URLs.
+Sign GET request URLs for Amazon's legacy `/onca/xml` API.
+For current Amazon product data integrations, see the [Creators API](https://affiliate-program.amazon.com/creatorsapi/docs/en-us/paapiv5-deprecation).
 
 ## Usage
 
@@ -8,7 +9,7 @@ Add `aws_sign_url` to your list of dependencies in `mix.exs`:
 
 ```elixir
 def deps do
-  [{:aws_sign_url, "~> 0.1.0"}]
+  [{:aws_sign_url, "~> 0.2.0"}]
 end
 ```
 

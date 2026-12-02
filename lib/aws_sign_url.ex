@@ -1,7 +1,6 @@
 defmodule AwsSignUrl do
   @moduledoc """
-  AwsSignUrl.call/2 takes a URL and signs it using AWS secret access
-  key and returns the new URL.
+  Signs GET request URLs for Amazon's legacy `/onca/xml` API.
   """
 
   @doc """
@@ -22,7 +21,7 @@ defmodule AwsSignUrl do
 
   defp apply_timestamp(url) do
     query_with_ts =
-      url.query
+      (url.query || "")
       |> URI.decode_query
       |> Map.put("Timestamp", timestamp())
       |> URI.encode_query
@@ -32,7 +31,7 @@ defmodule AwsSignUrl do
   end
 
   defp apply_signature(uri, key) do
-    "#{uri}&Signature=#{signature(uri, key)}"
+    URI.to_string(%{uri | query: "#{uri.query}&Signature=#{signature(uri, key)}"})
   end
 
   defp signature(uri, key) do
@@ -40,7 +39,7 @@ defmodule AwsSignUrl do
       ["GET", uri.host, uri.path, uri.query]
       |> Enum.join("\n")
 
-    :crypto.hmac(:sha256, key, string_to_sign)
+    :crypto.mac(:hmac, :sha256, key, string_to_sign)
     |> Base.encode64
     |> URI.encode_www_form
   end
